@@ -6,6 +6,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-18
+
+### Fixed
+
+- WebUI timestamps, `last_switch` and the kernel string were corrupted on device: toybox `tr` treats `-` inside `\NNN-\NNN` ranges as a set member. JSON escaping now keeps printable ASCII without control-character ranges.
+- DNS servers could show `1000`: the parser now anchors on the real `DnsAddresses: [...]` field instead of the last bracket on the line (`AdminUids: [1000]` / `ValidatedPrivateDnsAddresses`).
+- Default route could show an unrelated main-table route: `ip route show default` is unreliable on some Android `ip` builds, so the default prefix is filtered explicitly and the active table is used first.
+- Lock and pid handling: a live but unrelated pid (pid reuse) can no longer wedge startup; cleanup only removes files owned by that daemon instance.
+- Runtime files were created world-writable (`0666`); scripts now set `umask 022`.
+- External `ip`, `settings`, `svc` and `dumpsys` calls are time-bounded to keep the daemon responsive.
+
+### Changed
+
+- Module author is now **CJ7**.
+- Version bumped to **1.0.1** (`versionCode` 10001).
+- Animated RGB `v1.0.1` badge over the WebUI banner.
+- `build.sh` derives the zip name from `module.prop`.
+
 ## [1.0.0] - 2026-12-18
 
 ### Added
