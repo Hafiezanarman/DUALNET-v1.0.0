@@ -1,0 +1,37 @@
+# Changelog
+
+All notable changes to DUALNET are documented here.
+
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [1.0.0] - 2026-12-18
+
+### Added
+
+- Magisk / KernelSU / APatch module `dualnet` with ARM64 installer and Android 12–17 target checks.
+- `dualnetd` background daemon with boot start, duplicate-instance lock, pid file, clean TERM shutdown, error recovery and bounded log rotation.
+- Network engine: Wi-Fi and mobile interface discovery, IPv4/IPv6 addresses, radio toggle state, default route, network switch tracking, DNS servers, DNS resolution test, ICMP reachability and latency.
+- Honest coexistence states (`DUAL`, `WIFI`, `MOBILE`, `NONE`) without bandwidth-bonding claims.
+- Opt-in radio keep-alive (`KEEP_WIFI_ON`, `KEEP_MOBILE_DATA_ON`) and opt-in Android *Mobile data always active* handling with backup and uninstall restore.
+- Machine-readable `/data/adb/dualnet/status.json` with atomic writes, JSON escaping and numeric latency validation.
+- CLI control: start, stop, restart, status, sysinfo, monitor on/off, logs, clear log; one-shot human report via `status.sh show`.
+- Liquid Glass WebUI for KernelSU / APatch / WebUI X: AMOLED dashboard, live status, daemon controls, monitoring switch, system information and log console.
+- Reversible `system/bin/dualnetd` PATH launcher through the module's system overlay.
+- `update.json` plus the `updateJson` field in `module.prop` for root-manager update notifications.
+- Sandbox test suite covering detection, daemon lifecycle, zip/installer dry run and web UI static checks.
+
+### Security
+
+- No `eval`; configuration is parsed with validated key/value matching.
+- Fixed WebUI command strings; no user input is interpolated into shell commands.
+- No `innerHTML` in the WebUI.
+- No routing, DNS, VPN or tethering changes.
+- The single persistent Android setting change is opt-in, backed up and restored on uninstall.
+
+### Notes
+
+- Zygisk injection is intentionally not shipped. DUALNET operates at the root-daemon level, and a Zygisk library without a per-process purpose would be fake. See `docs/ZYGISK-DECISION.md`.
+- Bandwidth aggregation is not implemented. Android keeps one default network; DUALNET reports coexistence and does not bond links.
+- Device-level behavior (flashing, boot service, radio toggles, WebUI runtime) was not tested in the build sandbox. See `docs/TESTING.md`.
