@@ -6,6 +6,21 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-18
+
+### Added
+
+- Animated RGB `v1.0.2` badge over the WebUI banner.
+
+### Fixed
+
+- WebUI now negotiates sync, callback, object and Promise root-bridge APIs instead of assuming one shape, and shows a visible banner when status cannot be read.
+
+### Changed
+
+- Updated WebUI banner artwork.
+- Version bumped to **1.0.2** (`versionCode` 10002).
+
 ## [1.0.1] - 2026-12-18
 
 ### Fixed
@@ -21,7 +36,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - Module author is now **CJ7**.
 - Version bumped to **1.0.1** (`versionCode` 10001).
-- Animated RGB `v1.0.1` badge over the WebUI banner.
 - `build.sh` derives the zip name from `module.prop`.
 
 ## [1.0.0] - 2026-12-18

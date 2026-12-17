@@ -6,7 +6,7 @@
 
 DUALNET is a Magisk / KernelSU / APatch module that monitors Wi-Fi and mobile data at the same time. It reports both interfaces, their IPv4/IPv6 addresses, the active default network, DNS health, reachability and latency from a small background daemon, with a Liquid Glass WebUI and a terminal CLI.
 
-Version **1.0.1** · Android 12–17 target · ARM64 · no permanent system changes.
+Version **1.0.2** · Android 12–17 target · ARM64 · no permanent system changes.
 
 ---
 
@@ -59,7 +59,7 @@ Android can keep Wi-Fi and cellular attached at the same time, but `Connectivity
 
 ## Installation
 
-1. Download `DUALNET-v1.0.1.zip`.
+1. Download `DUALNET-v1.0.2.zip`.
 2. Install it from your root manager:
    - **Magisk:** Modules → Install from storage.
    - **KernelSU:** Modules → Install from storage.
@@ -140,7 +140,7 @@ Example shape:
 ```json
 {
   "schema": 1,
-  "module": {"id": "dualnet", "version": "1.0.1"},
+  "module": {"id": "dualnet", "version": "1.0.2"},
   "generated_at": "2026-01-01T12:00:00Z",
   "daemon": {"state": "RUNNING", "pid": "1234", "monitoring": true, "interval": 15},
   "wifi": {"state": "CONNECTED", "enabled": "true", "iface": "wlan0", "ipv4": "192.168.1.20", "ipv6": "2001:db8::20"},
@@ -195,7 +195,7 @@ sh build.sh
 
 Output:
 
-- `dist/DUALNET-v1.0.1.zip`
+- `dist/DUALNET-v1.0.2.zip`
 - `dist/SHA256SUMS`
 
 The build stages only runtime files (no tests or docs), sets Unix permissions, and creates the flashable module.
