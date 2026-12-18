@@ -6,6 +6,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.0.6] - 2026-12-18
+
+### Added
+
+- Opt-in NetHunter profile (`ENABLE_NETHUNTER`): detects a rooted Kali NetHunter chroot (`/data/local/nhsystem/kali-*`), the NetHunter module, WLAN interfaces, monitor interfaces and a secondary (external) WLAN adapter. While enabled it turns Wi-Fi power save off; the original state of every interface is backed up and restored when disabled or uninstalled.
+- `nethunter` object in `status.json`, a NetHunter WebUI card with a profile switch, and `control.sh nethunter on|off|status`.
+- `scripts/nethunter.sh` with the detection and power-save engine.
+
+### Changed
+
+- Version bumped to **1.0.6** (`versionCode` 10006).
+
+### Notes
+
+- The NetHunter profile does not install or start NetHunter, enter or edit the Kali chroot, change USB gadget functions, enable IP forwarding, or create monitor interfaces. Rootless Termux NetHunter is not detected.
+
 ## [1.0.5] - 2026-12-18
 
 ### Added
