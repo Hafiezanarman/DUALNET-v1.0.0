@@ -6,7 +6,7 @@
 
 DUALNET is a Magisk / KernelSU / APatch module that monitors Wi-Fi and mobile data at the same time. It reports both interfaces, their IPv4/IPv6 addresses, the active default network, DNS health, reachability and latency from a small background daemon, with a Liquid Glass WebUI and a terminal CLI.
 
-Version **1.0.2** · Android 12–17 target · ARM64 · no permanent system changes.
+Version **1.0.3** · Android 12–17 target · ARM64 · no permanent system changes.
 
 ---
 
@@ -59,7 +59,7 @@ Android can keep Wi-Fi and cellular attached at the same time, but `Connectivity
 
 ## Installation
 
-1. Download `DUALNET-v1.0.2.zip`.
+1. Download `DUALNET-v1.0.3.zip`.
 2. Install it from your root manager:
    - **Magisk:** Modules → Install from storage.
    - **KernelSU:** Modules → Install from storage.
@@ -111,7 +111,7 @@ su -c "sh /data/adb/modules/dualnet/scripts/status.sh show"
 Daemon states: `INITIALIZING`, `RUNNING`, `ERROR`, `STOPPED`.
 Engine states: `MONITORING`, `PAUSED`, `INITIALIZING`, `STOPPED`.
 
-`system/bin/dualnetd` exposes the same entry point on `PATH` through the module's system overlay. It resolves the module directory and executes `bin/dualnetd`.
+`system/bin/dualnetd` is the daemon runtime on the system overlay. It resolves the module directory and runs the monitor loop in-process. `control.sh` prefers it once the overlay is mounted and falls back to `bin/dualnetd` before reboot.
 
 ## Configuration
 
@@ -140,7 +140,7 @@ Example shape:
 ```json
 {
   "schema": 1,
-  "module": {"id": "dualnet", "version": "1.0.2"},
+  "module": {"id": "dualnet", "version": "1.0.3"},
   "generated_at": "2026-01-01T12:00:00Z",
   "daemon": {"state": "RUNNING", "pid": "1234", "monitoring": true, "interval": 15},
   "wifi": {"state": "CONNECTED", "enabled": "true", "iface": "wlan0", "ipv4": "192.168.1.20", "ipv6": "2001:db8::20"},
@@ -195,7 +195,7 @@ sh build.sh
 
 Output:
 
-- `dist/DUALNET-v1.0.2.zip`
+- `dist/DUALNET-v1.0.3.zip`
 - `dist/SHA256SUMS`
 
 The build stages only runtime files (no tests or docs), sets Unix permissions, and creates the flashable module.
@@ -228,7 +228,7 @@ DUALNET/
 ├── service.sh
 ├── post-fs-data.sh
 ├── uninstall.sh
-├── system/bin/dualnetd         # PATH launcher (reversible overlay)
+├── system/bin/dualnetd         # daemon runtime on the system overlay
 ├── bin/dualnetd                # daemon entry point
 ├── scripts/
 │   ├── lib.sh                  # paths, config, logging, helpers

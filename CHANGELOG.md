@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-18
+
+### Changed
+
+- `system/bin/dualnetd` is now the daemon runtime entry when the system overlay is mounted; `control.sh` falls back to `bin/dualnetd` before reboot.
+- Version bumped to **1.0.3** (`versionCode` 10003).
+
 ## [1.0.2] - 2026-12-18
 
 ### Added
@@ -15,6 +22,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Fixed
 
 - WebUI now negotiates sync, callback, object and Promise root-bridge APIs instead of assuming one shape, and shows a visible banner when status cannot be read.
+- WebUI status/logs are flattened to a single line before crossing the bridge: KsuWebUI's `exec(cmd)` returns only the last line of stdout, so status arrived as a lone `}`. Logs are base64-encoded and decoded in the page.
 
 ### Changed
 
