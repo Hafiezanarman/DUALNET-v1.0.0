@@ -6,17 +6,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
-## [1.0.4] - 2026-12-18
+## [1.0.5] - 2026-12-18
 
 ### Added
 
-- Opt-in TCP/sysctl tweaks (`ENABLE_TCP_TWEAKS`): `bbr` when the kernel offers it, `fq`/`fq_codel`, socket buffers, `tcp_fastopen`, slow-start-after-idle and MTU probing. Original values are backed up and restored on disable or uninstall.
+- Opt-in TCP/sysctl tweaks (`ENABLE_TCP_TWEAKS`): `bbr` when the kernel offers it, `fq`/`fq_codel`, socket buffers, `tcp_fastopen`, slow-start-after-idle, MTU probing, TIME_WAIT reuse, listen/SYN backlogs, FIN timeout, keepalive timing, `notsent_lowat`, SYN retries, RFC1337 protection, SYN cookies and network backlog. Original values are backed up and restored on disable or uninstall.
 - `control.sh tweaks on|off|status` CLI.
 - TCP tweaks toggle in the WebUI and a `tweaks` object in `status.json`.
 
 ### Changed
 
-- Version bumped to **1.0.4** (`versionCode` 10004).
+- Version bumped to **1.0.5** (`versionCode` 10005).
 
 ## [1.0.3] - 2026-12-18
 

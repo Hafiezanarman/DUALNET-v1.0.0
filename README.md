@@ -6,7 +6,7 @@
 
 DUALNET is a Magisk / KernelSU / APatch module that monitors Wi-Fi and mobile data at the same time. It reports both interfaces, their IPv4/IPv6 addresses, the active default network, DNS health, reachability and latency from a small background daemon, with a Liquid Glass WebUI and a terminal CLI.
 
-Version **1.0.4** · Android 12–17 target · ARM64 · no permanent system changes.
+Version **1.0.5** · Android 12–17 target · ARM64 · no permanent system changes.
 
 ---
 
@@ -60,7 +60,7 @@ Android can keep Wi-Fi and cellular attached at the same time, but `Connectivity
 
 ## Installation
 
-1. Download `DUALNET-v1.0.4.zip`.
+1. Download `DUALNET-v1.0.5.zip`.
 2. Install it from your root manager:
    - **Magisk:** Modules → Install from storage.
    - **KernelSU:** Modules → Install from storage.
@@ -124,7 +124,7 @@ Edit `/data/adb/dualnet/dualnet.conf`, then restart the daemon (or wait for the 
 | `KEEP_WIFI_ON` | `1` | 0/1 | Re-enable Wi-Fi if its toggle is off |
 | `KEEP_MOBILE_DATA_ON` | `1` | 0/1 | Re-enable mobile data if its toggle is off |
 | `ENABLE_ALWAYS_ACTIVE` | `0` | 0/1 | Set Android's mobile-data-always-on setting (opt-in, reversible) |
-| `ENABLE_TCP_TWEAKS` | `0` | 0/1 | Apply the TCP/sysctl tweak set (bbr when available, fq, buffers); reversible |
+| `ENABLE_TCP_TWEAKS` | `0` | 0/1 | Apply the TCP/sysctl tweak set (bbr, fq, buffers, fastopen, backlogs, keepalive); reversible |
 | `MONITORING` | `1` | 0/1 | Sample networks or pause |
 | `PING_TARGET` | `1.1.1.1` | IP/host | Reachability and latency target |
 | `PING_TIMEOUT` | `2` | 1–10 | Seconds per ping |
@@ -142,7 +142,7 @@ Example shape:
 ```json
 {
   "schema": 1,
-  "module": {"id": "dualnet", "version": "1.0.4"},
+  "module": {"id": "dualnet", "version": "1.0.5"},
   "generated_at": "2026-01-01T12:00:00Z",
   "daemon": {"state": "RUNNING", "pid": "1234", "monitoring": true, "interval": 15},
   "wifi": {"state": "CONNECTED", "enabled": "true", "iface": "wlan0", "ipv4": "192.168.1.20", "ipv6": "2001:db8::20"},
@@ -198,7 +198,7 @@ sh build.sh
 
 Output:
 
-- `dist/DUALNET-v1.0.4.zip`
+- `dist/DUALNET-v1.0.5.zip`
 - `dist/SHA256SUMS`
 
 The build stages only runtime files (no tests or docs), sets Unix permissions, and creates the flashable module.
